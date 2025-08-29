@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2025-8/schema",
+  "$id": "https://example.com/lead-qualification.schema.json",
+  "title": "Lead Qualification Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "company_name",
+    "lead_score",
+    "headquarters_address",
+    "category",
+    "latest_annual_revenue_usd",
+    "employee_range",
+    "website",
+    "industry",
+    "sources"
+  ],
+  "properties": {
+    "company_name": {
+      "type": "string",
+      "title": "Company Name",
+      "minLength": 1
+    },
+    "lead_score": {
+      "type": "string",
+      "title": "Lead Score",
+      "enum": ["A+", "A", "B", "C", "D"]
+    },
+    "headquarters_address": {
+      "type": "string",
+      "title": "Headquarters Address",
+      "description": "Full postal address in English: street, zip, city, country",
+      "minLength": 5
+    },
+    "category": {
+      "type": "string",
+      "title": "Category",
+      "enum": ["OEM", "EMS", "R&D"]
+    },
+    "latest_annual_revenue_usd": {
+      "title": "Latest Annual Revenue (USD)",
+      "description": "Exact value in USD if known, otherwise \"Unknown\".",
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "string",
+          "enum": ["Unknown"]
+        }
+      ]
+    },
+    "employee_range": {
+      "type": "string",
+      "title": "Employee Range",
+      "enum": [
+        "< 10 people",
+        "10-20 people",
+        "20-50 people",
+        "50-100 people",
+        "100-300 people",
+        "300-500 people",
+        "500-1000 people",
+        "1 000-2 000 people",
+        "2 000-5 000 people",
+        "5 000-10 000 people",
+        "10 000-50 000 people",
+        "> 50 000 people"
+      ]
+    },
+    "website": {
+      "type": "string",
+      "title": "Website",
+      "format": "uri"
+    },
+    "industry": {
+      "type": "array",
+      "title": "Industry",
+      "description": "Select one or multiple from the controlled list.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Multimedia/communication",
+          "Lighting",
+          "Automotive",
+          "Consumer",
+          "Energy",
+          "Home automation",
+          "Industry",
+          "Medical",
+          "Metering",
+          "Defense",
+          "Aerospace",
+          "Railway",
+          "Agricultural",
+          "IOT",
+          "Security",
+          "Automatic Testing Equipment"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "sources": {
+      "type": "array",
+      "title": "Sources",
+      "description": "List of URLs used to verify the fields above.",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  }
+}
